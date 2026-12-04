@@ -1,5 +1,7 @@
 import React from 'react';
 const paths:Record<string,React.ReactNode>={
+ grid:<><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></>,
+ bubbles:<><circle cx="8" cy="15" r="5"/><circle cx="17" cy="7" r="4"/><circle cx="19" cy="18" r="2"/><path d="M5.5 14a2.5 2.5 0 0 1 2-2.5M15.5 6a1.5 1.5 0 0 1 1-1"/></>, pause:<><path d="M9 5v14M15 5v14"/></>, play:<path d="m8 5 12 7-12 7V5Z"/>, minus:<path d="M5 12h14"/>,
  droplet:<><path d="M12 2.7c-2 4-7.5 8.7-7.5 13A7.5 7.5 0 0 0 19.5 16c0-4.5-5.5-9.3-7.5-13.3Z"/><path d="M8 16a4 4 0 0 0 4 4"/></>,
  car:<><path d="m5 11 1.7-5h10.6l1.7 5M5 11h14a2 2 0 0 1 2 2v5H3v-5a2 2 0 0 1 2-2ZM5 18v2m14-2v2M6 14h2m8 0h2"/></>,
  sparkles:<><path d="m12 2 2.5 6.5L21 11l-6.5 2.5L12 20l-2.5-6.5L3 11l6.5-2.5L12 2ZM19 2v4m-2-2h4M5 18v4m-2-2h4"/></>,
