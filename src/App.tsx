@@ -24,6 +24,35 @@ function App(){
  const [partners,setPartners]=usePersist<Partner[]>('foam-v45-partners',basePartners);
  const [path,setPath]=useState(location.pathname);const [bookings,setBookings]=usePersist<Booking[]>('foam-v1-bookings',seedBookings);const [favorites,setFavorites]=usePersist<string[]>('foam-v1-favorites',[]);const [area,setArea]=useState('All areas');const [category,setCategory]=useState('All');const [initialService,setInitialService]=useState<{partnerId:string;index:number}|null>(null);const [vehicles,setVehicles]=usePersist<Vehicle[]>('foam-v3-vehicles',defaultVehicles);const [roleMenu,setRoleMenu]=useState(false);const [notice,setNotice]=useState('');
  useEffect(()=>{const listener=()=>{setPath(location.pathname);setRoleMenu(false)};window.addEventListener('popstate',listener);return()=>window.removeEventListener('popstate',listener)},[]);
+ useEffect(() => {
+  if (!roleMenu) return;
+
+  const handleOutsideClick = (event: PointerEvent) => {
+    const target = event.target;
+    if (
+      target instanceof Node &&
+      !document.querySelector('.role-wrap')?.contains(target)
+    ) {
+      setRoleMenu(false);
+    }
+  };
+
+  const handleEscape = (event: KeyboardEvent) => {
+    if (event.key === 'Escape') {
+      setRoleMenu(false);
+      document.querySelector<HTMLButtonElement>('.role-btn')?.focus();
+    }
+  };
+
+  document.addEventListener('pointerdown', handleOutsideClick);
+  document.addEventListener('keydown', handleEscape);
+
+  return () => {
+    document.removeEventListener('pointerdown', handleOutsideClick);
+    document.removeEventListener('keydown', handleEscape);
+  };
+}, [roleMenu]);
+
  useEffect(()=>{if(!notice)return;const t=setTimeout(()=>setNotice(''),3500);return()=>clearTimeout(t)},[notice]);
  const go=(p:string)=>{if(p!=='/explore')setCategory('All');if(location.pathname!==p)history.pushState({},'',p);setPath(p);setRoleMenu(false);window.scrollTo({top:0,behavior:'auto'})};
  const toggle=(id:string)=>setFavorites(old=>old.includes(id)?old.filter(x=>x!==id):[...old,id]);

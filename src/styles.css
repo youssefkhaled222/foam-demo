@@ -365,9 +365,19 @@
 /* V6: compact persistent language and appearance controls. */
 .preference-controls{display:flex;align-items:center;gap:6px;flex:none}
 .preference-btn{display:grid;place-items:center;min-width:40px;height:42px;padding:0 9px;border:1px solid var(--line);border-radius:11px;background:#fff;color:#102b46;font-weight:750;font-size:.82rem;white-space:nowrap}
-.preference-btn:hover{background:#fde8f1;border-color:#f5a9cb}
+@media (hover: hover) and (pointer: fine) {
+  .preference-btn:hover {
+    background: #fde8f1;
+    border-color: #f5a9cb;
+  }
+}
 :root[data-theme="dark"] .preference-btn{background:#17191e;color:#f5a9cb;border-color:#303641}
-:root[data-theme="dark"] .preference-btn:hover{background:#352332;border-color:#f5a9cb}
+@media (hover: hover) and (pointer: fine) {
+  :root[data-theme="dark"] .preference-btn:hover {
+    background: #352332;
+    border-color: #f5a9cb;
+  }
+}
 @media(max-width:1050px){.header-actions{gap:7px}.desktop-nav{gap:16px}.header-inner{gap:14px}}
 @media(max-width:767px){.header-actions{gap:5px}.preference-controls{gap:5px}.preference-btn{min-width:36px;height:40px;padding:0 7px}.role-btn{gap:5px}.role-btn>span{display:none}.role-btn{padding:8px;min-width:44px}.header-inner{gap:8px}.logo{flex-shrink:0}.header-actions .account-btn{display:none}}
 /* V6: right-to-left flow. Keep geographic coordinates and brand lettering unchanged. */
