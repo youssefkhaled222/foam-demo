@@ -14,5 +14,5 @@ export const partners:Partner[]=[
  {id:'fresh-lane',name:'Fresh Lane',area:'6th of October',distance:5.1,rating:4.7,reviews:52,image:photoAssets.fresh,fallback:'/images/studio-blue.svg',tag:'Available today',description:'Everyday car cleaning with convenient appointments and straightforward pricing.',services:services(100).filter(s=>s.name!=='Paint protection'&&s.name!=='Premium detailing'),pos:[80,55]}
 ];
 export const categories=[{name:'Quick wash',icon:'droplet',desc:'30 min refresh'},{name:'Full wash',icon:'car',desc:'Inside & out'},{name:'Detailing',icon:'sparkles',desc:'Deep clean'},{name:'Protection',icon:'shield',desc:'Care that lasts'}];
-export type Booking={id:string;partnerId:string;service:string;price:number;deposit:number;date:string;time:string;vehicle:string;status:'Payment review'|'Confirmed'|'In progress'|'Completed'|'Cancelled'};
+export type Booking={id:string;partnerId:string;service:string;price:number;deposit:number;date:string;time:string;vehicle:string;minutes?:number;vehicleName?:string;extras?:string[];discount?:number;sampleEvidence?:boolean;review?:{rating:number;comment:string};status:'Payment review'|'Confirmed'|'In progress'|'Completed'|'Cancelled'};
 export const seedBookings:Booking[]=[];
