@@ -1,5 +1,6 @@
 import React from 'react';
 const paths:Record<string,React.ReactNode>={
+ instagram:<><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></>, facebook:<path d="M14 21v-8h3l.5-4H14V7c0-1 .5-2 2-2h2V2h-3c-4 0-5 2-5 5v2H7v4h3v8"/>, tiktok:<><path d="M15 3v12a5 5 0 1 1-5-5h1v3h-1a2 2 0 1 0 2 2V3h3c0 3 2 5 5 5v3c-2 0-4-1-5-2"/></>, linkedin:<><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 10v7M7 7h.01M11 17v-7m0 3a3 3 0 0 1 6 0v4"/></>,
  grid:<><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></>,
  bubbles:<><circle cx="8" cy="15" r="5"/><circle cx="17" cy="7" r="4"/><circle cx="19" cy="18" r="2"/><path d="M5.5 14a2.5 2.5 0 0 1 2-2.5M15.5 6a1.5 1.5 0 0 1 1-1"/></>, pause:<><path d="M9 5v14M15 5v14"/></>, play:<path d="m8 5 12 7-12 7V5Z"/>, minus:<path d="M5 12h14"/>,
  droplet:<><path d="M12 2.7c-2 4-7.5 8.7-7.5 13A7.5 7.5 0 0 0 19.5 16c0-4.5-5.5-9.3-7.5-13.3Z"/><path d="M8 16a4 4 0 0 0 4 4"/></>,

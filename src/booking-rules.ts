@@ -8,7 +8,8 @@ export function quote(p:Partner,s:Service,vehicle:VehicleKind,extras:string[]){
  const options=addOns.filter(a=>extras.includes(a.id));
  const surcharge=vehicle==='SUV'?50:vehicle==='Large SUV'?80:0;
  const subtotal=s.price+surcharge+options.reduce((n,a)=>n+a.price,0);
- const discount=p.id==='blue-garage'&&/express|full/i.test(s.name)?Math.round((s.price+surcharge)*.2):0;
+ const rate=p.discount??(p.id==='blue-garage'?20:0);
+ const discount=/express|full/i.test(s.name)?Math.round((s.price+surcharge)*rate/100):0;
  const total=subtotal-discount;const deposit=Math.round(total*.25);
  return {subtotal,discount,total,deposit,balance:total-deposit,minutes:s.minutes+options.reduce((n,a)=>n+a.minutes,0),options};
 }
@@ -18,9 +19,9 @@ export function localDate(d=new Date()){return `${d.getFullYear()}-${String(d.ge
 export function daysAhead(days:number,now=new Date()){const d=new Date(now);d.setDate(d.getDate()+days);return localDate(d)}
 export function durationOf(b:Booking,p:Partner){return b.minutes??p.services.find(s=>s.name===b.service)?.minutes??60}
 export function availableSlots(p:Partner,bookings:Booking[],date:string,minutes:number,now=new Date()){
- if(date<localDate(now)||date>daysAhead(14,now)||minutes<=0||!Number.isFinite(minutes))return [];
+ if(p.active===false||date<localDate(now)||date>daysAhead(14,now)||minutes<=0||!Number.isFinite(minutes))return [];
  const active=bookings.filter(b=>b.partnerId===p.id&&b.date===date&&b.status!=='Cancelled');
- const capacity=demoCapacity[p.id]??1;
+ const capacity=p.capacity??demoCapacity[p.id]??1;
  const result:{time:string;available:boolean}[]=[];
  for(let start=9*60;start+minutes<=20*60;start+=30){
   if(date===localDate(now)&&start<=now.getHours()*60+now.getMinutes())continue;
